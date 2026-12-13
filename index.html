@@ -10,6 +10,8 @@
         <link rel="stylesheet" href="L.Control.Layers.Tree.css">
         <link rel="stylesheet" href="qgis2web.css">
         <link rel="stylesheet" href="fontawesome-all.min.css">
+        <link rel="stylesheet" href="MarkerCluster.css">
+        <link rel="stylesheet" href="MarkerCluster.Default.css">
         <link rel="stylesheet" href="leaflet.photon.css">
         <link rel="stylesheet" href="leaflet-measure.css">
         <style>
@@ -19,7 +21,9 @@
             padding: 0;
             margin: 0;
         }
-        [class*="leaflet-pane_Nuage"]{filter:blur(7px)}
+        [class*="leaflet-pane_Nuage"]{filter:blur(7px);opacity:.85}
+        .marker-cluster div{background:#555!important;color:#fff!important;font-weight:bold}
+        .marker-cluster{background:rgba(85,85,85,.3)!important}
         [class*="leaflet-pane_FondOpenStreetMap"]{filter:saturate(.45) brightness(1.08) contrast(.9)}
         </style>
         <title></title>
@@ -39,24 +43,25 @@
         <script src="labels.js"></script>
         <script src="leaflet.photon.js"></script>
         <script src="leaflet-measure.js"></script>
+        <script src="leaflet.markercluster.js"></script>
         <script src="CruGrandeChampagneINAO_1.js"></script>
-        <script src="Btimentsdhabitation_2.js"></script>
-        <script src="tablissementsscolaires_3.js"></script>
-        <script src="Vignesdisparuesentre2015etaujourdhui_4.js"></script>
-        <script src="Vignesapparuesentre2015etaujourdhui_5.js"></script>
-        <script src="Vignes2010_6.js"></script>
-        <script src="Nuagedepesticides2010_7.js"></script>
-        <script src="Vignes2015_8.js"></script>
-        <script src="Nuagedepesticides2015_9.js"></script>
-        <script src="Vignes2020_10.js"></script>
-        <script src="Nuagedepesticides2020_11.js"></script>
-        <script src="Vignesaujourdhui_12.js"></script>
-        <script src="Nuagedepesticidesaujourdhui_13.js"></script>
+        <script src="Vignesdisparuesentre2015etaujourdhui_2.js"></script>
+        <script src="Vignesapparuesentre2015etaujourdhui_3.js"></script>
+        <script src="Vignes2010_4.js"></script>
+        <script src="Nuagedepesticides2010_5.js"></script>
+        <script src="Vignes2015_6.js"></script>
+        <script src="Nuagedepesticides2015_7.js"></script>
+        <script src="Vignes2020_8.js"></script>
+        <script src="Nuagedepesticides2020_9.js"></script>
+        <script src="Vignesaujourdhui_10.js"></script>
+        <script src="Nuagedepesticidesaujourdhui_11.js"></script>
+        <script src="Btimentsdhabitation_12.js"></script>
+        <script src="tablissementsscolaires_13.js"></script>
         <script src="Nomsdescommunes_14.js"></script>
         <script>
         var map = L.map('map', {
             zoomControl:false, maxZoom:18, minZoom:9
-        })
+        }).fitBounds([[45.505,-0.42],[45.725,-0.06]]);
         var hash = new L.Hash(map);
         map.attributionControl.setPrefix('<a href="https://github.com/qgis2web/qgis2web" target="_blank">qgis2web</a> &middot; <a href="https://leafletjs.com" title="A JS library for interactive maps">Leaflet</a> &middot; <a href="https://qgis.org">QGIS</a>');
         var autolinker = new Autolinker({truncate: {length: 30, location: 'smart'}});
@@ -147,9 +152,6 @@
         document.getElementsByClassName('leaflet-control-measure-toggle')[0].className += ' fas fa-ruler';
         var bounds_group = new L.featureGroup([]);
         function setBounds() {
-            if (bounds_group.getLayers().length) {
-                map.fitBounds(bounds_group.getBounds());
-            }
         }
         map.createPane('pane_FondOpenStreetMap_0');
         map.getPane('pane_FondOpenStreetMap_0').style.zIndex = 400;
@@ -260,7 +262,847 @@
         });
         bounds_group.addLayer(layer_CruGrandeChampagneINAO_1);
         map.addLayer(layer_CruGrandeChampagneINAO_1);
-        function pop_Btimentsdhabitation_2(feature, layer) {
+        function pop_Vignesdisparuesentre2015etaujourdhui_2(feature, layer) {
+            var popupContent = '<table>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['fid'] !== null ? autolinker.link(String(feature.properties['fid']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                </table>';
+            var content = removeEmptyRowsFromPopupContent(popupContent, feature);
+			layer.on('popupopen', function(e) {
+				addClassToPopupIfMedia(content, e.popup);
+			});
+			layer.bindPopup(content, { maxHeight: 400 });
+        }
+
+        function style_Vignesdisparuesentre2015etaujourdhui_2_0() {
+            return {
+                pane: 'pane_Vignesdisparuesentre2015etaujourdhui_2',
+                opacity: 1,
+                color: 'rgba(40,90,170,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(0,0,0,0.0)',
+                interactive: true,
+            }
+        }
+        map.createPane('pane_Vignesdisparuesentre2015etaujourdhui_2');
+        map.getPane('pane_Vignesdisparuesentre2015etaujourdhui_2').style.zIndex = 402;
+        map.getPane('pane_Vignesdisparuesentre2015etaujourdhui_2').style['mix-blend-mode'] = 'normal';
+        var layer_Vignesdisparuesentre2015etaujourdhui_2 = new L.geoJson(json_Vignesdisparuesentre2015etaujourdhui_2, {
+            attribution: '',
+            interactive: true,
+            dataVar: 'json_Vignesdisparuesentre2015etaujourdhui_2',
+            layerName: 'layer_Vignesdisparuesentre2015etaujourdhui_2',
+            pane: 'pane_Vignesdisparuesentre2015etaujourdhui_2',
+            onEachFeature: pop_Vignesdisparuesentre2015etaujourdhui_2,
+            style: style_Vignesdisparuesentre2015etaujourdhui_2_0,
+        });
+        bounds_group.addLayer(layer_Vignesdisparuesentre2015etaujourdhui_2);
+        function pop_Vignesapparuesentre2015etaujourdhui_3(feature, layer) {
+            var popupContent = '<table>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['fid'] !== null ? autolinker.link(String(feature.properties['fid']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                </table>';
+            var content = removeEmptyRowsFromPopupContent(popupContent, feature);
+			layer.on('popupopen', function(e) {
+				addClassToPopupIfMedia(content, e.popup);
+			});
+			layer.bindPopup(content, { maxHeight: 400 });
+        }
+
+        function style_Vignesapparuesentre2015etaujourdhui_3_0() {
+            return {
+                pane: 'pane_Vignesapparuesentre2015etaujourdhui_3',
+                opacity: 1,
+                color: 'rgba(140,20,35,1.0)',
+                dashArray: '',
+                lineCap: 'butt',
+                lineJoin: 'miter',
+                weight: 1.0, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(215,38,61,1.0)',
+                interactive: true,
+            }
+        }
+        map.createPane('pane_Vignesapparuesentre2015etaujourdhui_3');
+        map.getPane('pane_Vignesapparuesentre2015etaujourdhui_3').style.zIndex = 403;
+        map.getPane('pane_Vignesapparuesentre2015etaujourdhui_3').style['mix-blend-mode'] = 'normal';
+        var layer_Vignesapparuesentre2015etaujourdhui_3 = new L.geoJson(json_Vignesapparuesentre2015etaujourdhui_3, {
+            attribution: '',
+            interactive: true,
+            dataVar: 'json_Vignesapparuesentre2015etaujourdhui_3',
+            layerName: 'layer_Vignesapparuesentre2015etaujourdhui_3',
+            pane: 'pane_Vignesapparuesentre2015etaujourdhui_3',
+            onEachFeature: pop_Vignesapparuesentre2015etaujourdhui_3,
+            style: style_Vignesapparuesentre2015etaujourdhui_3_0,
+        });
+        bounds_group.addLayer(layer_Vignesapparuesentre2015etaujourdhui_3);
+        function pop_Vignes2010_4(feature, layer) {
+            var popupContent = '<table>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['fid'] !== null ? autolinker.link(String(feature.properties['fid']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['id'] !== null ? autolinker.link(String(feature.properties['id']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['num_ilot'] !== null ? autolinker.link(String(feature.properties['num_ilot']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['commune'] !== null ? autolinker.link(String(feature.properties['commune']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['forme_juri'] !== null ? autolinker.link(String(feature.properties['forme_juri']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['surf_decla'] !== null ? autolinker.link(String(feature.properties['surf_decla']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['dep_rattac'] !== null ? autolinker.link(String(feature.properties['dep_rattac']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['surf_graph'] !== null ? autolinker.link(String(feature.properties['surf_graph']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['surf_cultu'] !== null ? autolinker.link(String(feature.properties['surf_cultu']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['code_cultu'] !== null ? autolinker.link(String(feature.properties['code_cultu']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['nom_cultu'] !== null ? autolinker.link(String(feature.properties['nom_cultu']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['annee'] !== null ? autolinker.link(String(feature.properties['annee']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['nom_annee'] !== null ? autolinker.link(String(feature.properties['nom_annee']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['debut'] !== null ? autolinker.link(String(feature.properties['debut']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['fin'] !== null ? autolinker.link(String(feature.properties['fin']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['id_parcel'] !== null ? autolinker.link(String(feature.properties['id_parcel']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['surf_parc'] !== null ? autolinker.link(String(feature.properties['surf_parc']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['code_group'] !== null ? autolinker.link(String(feature.properties['code_group']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['culture_d1'] !== null ? autolinker.link(String(feature.properties['culture_d1']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['culture_d2'] !== null ? autolinker.link(String(feature.properties['culture_d2']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['num_parcel'] !== null ? autolinker.link(String(feature.properties['num_parcel']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['cat_cult_p'] !== null ? autolinker.link(String(feature.properties['cat_cult_p']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['precision'] !== null ? autolinker.link(String(feature.properties['precision']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['gcp'] !== null ? autolinker.link(String(feature.properties['gcp']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['pp'] !== null ? autolinker.link(String(feature.properties['pp']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['bio'] !== null ? autolinker.link(String(feature.properties['bio']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['iae'] !== null ? autolinker.link(String(feature.properties['iae']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                </table>';
+            var content = removeEmptyRowsFromPopupContent(popupContent, feature);
+			layer.on('popupopen', function(e) {
+				addClassToPopupIfMedia(content, e.popup);
+			});
+			layer.bindPopup(content, { maxHeight: 400 });
+        }
+
+        function style_Vignes2010_4_0() {
+            return {
+                pane: 'pane_Vignes2010_4',
+                stroke: false, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(95,138,47,0.9019607843137255)',
+                interactive: true,
+            }
+        }
+        map.createPane('pane_Vignes2010_4');
+        map.getPane('pane_Vignes2010_4').style.zIndex = 404;
+        map.getPane('pane_Vignes2010_4').style['mix-blend-mode'] = 'normal';
+        var layer_Vignes2010_4 = new L.geoJson(json_Vignes2010_4, {
+            attribution: '',
+            interactive: true,
+            dataVar: 'json_Vignes2010_4',
+            layerName: 'layer_Vignes2010_4',
+            pane: 'pane_Vignes2010_4',
+            onEachFeature: pop_Vignes2010_4,
+            style: style_Vignes2010_4_0,
+        });
+        bounds_group.addLayer(layer_Vignes2010_4);
+        function pop_Nuagedepesticides2010_5(feature, layer) {
+            var popupContent = '<table>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['fid'] !== null ? autolinker.link(String(feature.properties['fid']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['anneau'] !== null ? autolinker.link(String(feature.properties['anneau']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['annee'] !== null ? autolinker.link(String(feature.properties['annee']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['nom_annee'] !== null ? autolinker.link(String(feature.properties['nom_annee']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['debut'] !== null ? autolinker.link(String(feature.properties['debut']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['fin'] !== null ? autolinker.link(String(feature.properties['fin']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                </table>';
+            var content = removeEmptyRowsFromPopupContent(popupContent, feature);
+			layer.on('popupopen', function(e) {
+				addClassToPopupIfMedia(content, e.popup);
+			});
+			layer.bindPopup(content, { maxHeight: 400 });
+        }
+
+        function style_Nuagedepesticides2010_5_0(feature) {
+            switch(String(feature.properties['anneau'])) {
+                case '0-20 m':
+                    return {
+                pane: 'pane_Nuagedepesticides2010_5',
+                stroke: false, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(196,42,18,0.8823529411764706)',
+                interactive: true,
+            }
+                    break;
+                case '20-100 m':
+                    return {
+                pane: 'pane_Nuagedepesticides2010_5',
+                stroke: false, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(239,125,34,0.6666666666666666)',
+                interactive: true,
+            }
+                    break;
+                case '100-200 m':
+                    return {
+                pane: 'pane_Nuagedepesticides2010_5',
+                stroke: false, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(255,210,122,0.5490196078431373)',
+                interactive: true,
+            }
+                    break;
+            }
+        }
+        map.createPane('pane_Nuagedepesticides2010_5');
+        map.getPane('pane_Nuagedepesticides2010_5').style.zIndex = 405;
+        map.getPane('pane_Nuagedepesticides2010_5').style['mix-blend-mode'] = 'normal';
+        var layer_Nuagedepesticides2010_5 = new L.geoJson(json_Nuagedepesticides2010_5, {
+            attribution: '',
+            interactive: true,
+            dataVar: 'json_Nuagedepesticides2010_5',
+            layerName: 'layer_Nuagedepesticides2010_5',
+            pane: 'pane_Nuagedepesticides2010_5',
+            onEachFeature: pop_Nuagedepesticides2010_5,
+            style: style_Nuagedepesticides2010_5_0,
+        });
+        bounds_group.addLayer(layer_Nuagedepesticides2010_5);
+        function pop_Vignes2015_6(feature, layer) {
+            var popupContent = '<table>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['fid'] !== null ? autolinker.link(String(feature.properties['fid']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['id'] !== null ? autolinker.link(String(feature.properties['id']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['num_ilot'] !== null ? autolinker.link(String(feature.properties['num_ilot']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['commune'] !== null ? autolinker.link(String(feature.properties['commune']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['forme_juri'] !== null ? autolinker.link(String(feature.properties['forme_juri']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['surf_decla'] !== null ? autolinker.link(String(feature.properties['surf_decla']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['dep_rattac'] !== null ? autolinker.link(String(feature.properties['dep_rattac']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['surf_graph'] !== null ? autolinker.link(String(feature.properties['surf_graph']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['surf_cultu'] !== null ? autolinker.link(String(feature.properties['surf_cultu']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['code_cultu'] !== null ? autolinker.link(String(feature.properties['code_cultu']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['nom_cultu'] !== null ? autolinker.link(String(feature.properties['nom_cultu']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['annee'] !== null ? autolinker.link(String(feature.properties['annee']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['nom_annee'] !== null ? autolinker.link(String(feature.properties['nom_annee']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['debut'] !== null ? autolinker.link(String(feature.properties['debut']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['fin'] !== null ? autolinker.link(String(feature.properties['fin']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['id_parcel'] !== null ? autolinker.link(String(feature.properties['id_parcel']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['surf_parc'] !== null ? autolinker.link(String(feature.properties['surf_parc']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['code_group'] !== null ? autolinker.link(String(feature.properties['code_group']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['culture_d1'] !== null ? autolinker.link(String(feature.properties['culture_d1']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['culture_d2'] !== null ? autolinker.link(String(feature.properties['culture_d2']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['num_parcel'] !== null ? autolinker.link(String(feature.properties['num_parcel']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['cat_cult_p'] !== null ? autolinker.link(String(feature.properties['cat_cult_p']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['precision'] !== null ? autolinker.link(String(feature.properties['precision']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['gcp'] !== null ? autolinker.link(String(feature.properties['gcp']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['pp'] !== null ? autolinker.link(String(feature.properties['pp']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['bio'] !== null ? autolinker.link(String(feature.properties['bio']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['iae'] !== null ? autolinker.link(String(feature.properties['iae']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                </table>';
+            var content = removeEmptyRowsFromPopupContent(popupContent, feature);
+			layer.on('popupopen', function(e) {
+				addClassToPopupIfMedia(content, e.popup);
+			});
+			layer.bindPopup(content, { maxHeight: 400 });
+        }
+
+        function style_Vignes2015_6_0() {
+            return {
+                pane: 'pane_Vignes2015_6',
+                stroke: false, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(95,138,47,0.9019607843137255)',
+                interactive: true,
+            }
+        }
+        map.createPane('pane_Vignes2015_6');
+        map.getPane('pane_Vignes2015_6').style.zIndex = 406;
+        map.getPane('pane_Vignes2015_6').style['mix-blend-mode'] = 'normal';
+        var layer_Vignes2015_6 = new L.geoJson(json_Vignes2015_6, {
+            attribution: '',
+            interactive: true,
+            dataVar: 'json_Vignes2015_6',
+            layerName: 'layer_Vignes2015_6',
+            pane: 'pane_Vignes2015_6',
+            onEachFeature: pop_Vignes2015_6,
+            style: style_Vignes2015_6_0,
+        });
+        bounds_group.addLayer(layer_Vignes2015_6);
+        function pop_Nuagedepesticides2015_7(feature, layer) {
+            var popupContent = '<table>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['fid'] !== null ? autolinker.link(String(feature.properties['fid']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['anneau'] !== null ? autolinker.link(String(feature.properties['anneau']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['annee'] !== null ? autolinker.link(String(feature.properties['annee']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['nom_annee'] !== null ? autolinker.link(String(feature.properties['nom_annee']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['debut'] !== null ? autolinker.link(String(feature.properties['debut']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['fin'] !== null ? autolinker.link(String(feature.properties['fin']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                </table>';
+            var content = removeEmptyRowsFromPopupContent(popupContent, feature);
+			layer.on('popupopen', function(e) {
+				addClassToPopupIfMedia(content, e.popup);
+			});
+			layer.bindPopup(content, { maxHeight: 400 });
+        }
+
+        function style_Nuagedepesticides2015_7_0(feature) {
+            switch(String(feature.properties['anneau'])) {
+                case '0-20 m':
+                    return {
+                pane: 'pane_Nuagedepesticides2015_7',
+                stroke: false, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(196,42,18,0.8823529411764706)',
+                interactive: true,
+            }
+                    break;
+                case '20-100 m':
+                    return {
+                pane: 'pane_Nuagedepesticides2015_7',
+                stroke: false, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(239,125,34,0.6666666666666666)',
+                interactive: true,
+            }
+                    break;
+                case '100-200 m':
+                    return {
+                pane: 'pane_Nuagedepesticides2015_7',
+                stroke: false, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(255,210,122,0.5490196078431373)',
+                interactive: true,
+            }
+                    break;
+            }
+        }
+        map.createPane('pane_Nuagedepesticides2015_7');
+        map.getPane('pane_Nuagedepesticides2015_7').style.zIndex = 407;
+        map.getPane('pane_Nuagedepesticides2015_7').style['mix-blend-mode'] = 'normal';
+        var layer_Nuagedepesticides2015_7 = new L.geoJson(json_Nuagedepesticides2015_7, {
+            attribution: '',
+            interactive: true,
+            dataVar: 'json_Nuagedepesticides2015_7',
+            layerName: 'layer_Nuagedepesticides2015_7',
+            pane: 'pane_Nuagedepesticides2015_7',
+            onEachFeature: pop_Nuagedepesticides2015_7,
+            style: style_Nuagedepesticides2015_7_0,
+        });
+        bounds_group.addLayer(layer_Nuagedepesticides2015_7);
+        function pop_Vignes2020_8(feature, layer) {
+            var popupContent = '<table>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['fid'] !== null ? autolinker.link(String(feature.properties['fid']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['id'] !== null ? autolinker.link(String(feature.properties['id']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['num_ilot'] !== null ? autolinker.link(String(feature.properties['num_ilot']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['commune'] !== null ? autolinker.link(String(feature.properties['commune']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['forme_juri'] !== null ? autolinker.link(String(feature.properties['forme_juri']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['surf_decla'] !== null ? autolinker.link(String(feature.properties['surf_decla']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['dep_rattac'] !== null ? autolinker.link(String(feature.properties['dep_rattac']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['surf_graph'] !== null ? autolinker.link(String(feature.properties['surf_graph']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['surf_cultu'] !== null ? autolinker.link(String(feature.properties['surf_cultu']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['code_cultu'] !== null ? autolinker.link(String(feature.properties['code_cultu']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['nom_cultu'] !== null ? autolinker.link(String(feature.properties['nom_cultu']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['annee'] !== null ? autolinker.link(String(feature.properties['annee']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['nom_annee'] !== null ? autolinker.link(String(feature.properties['nom_annee']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['debut'] !== null ? autolinker.link(String(feature.properties['debut']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['fin'] !== null ? autolinker.link(String(feature.properties['fin']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['id_parcel'] !== null ? autolinker.link(String(feature.properties['id_parcel']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['surf_parc'] !== null ? autolinker.link(String(feature.properties['surf_parc']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['code_group'] !== null ? autolinker.link(String(feature.properties['code_group']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['culture_d1'] !== null ? autolinker.link(String(feature.properties['culture_d1']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['culture_d2'] !== null ? autolinker.link(String(feature.properties['culture_d2']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['num_parcel'] !== null ? autolinker.link(String(feature.properties['num_parcel']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['cat_cult_p'] !== null ? autolinker.link(String(feature.properties['cat_cult_p']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['precision'] !== null ? autolinker.link(String(feature.properties['precision']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['gcp'] !== null ? autolinker.link(String(feature.properties['gcp']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['pp'] !== null ? autolinker.link(String(feature.properties['pp']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['bio'] !== null ? autolinker.link(String(feature.properties['bio']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['iae'] !== null ? autolinker.link(String(feature.properties['iae']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                </table>';
+            var content = removeEmptyRowsFromPopupContent(popupContent, feature);
+			layer.on('popupopen', function(e) {
+				addClassToPopupIfMedia(content, e.popup);
+			});
+			layer.bindPopup(content, { maxHeight: 400 });
+        }
+
+        function style_Vignes2020_8_0() {
+            return {
+                pane: 'pane_Vignes2020_8',
+                stroke: false, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(95,138,47,0.9019607843137255)',
+                interactive: true,
+            }
+        }
+        map.createPane('pane_Vignes2020_8');
+        map.getPane('pane_Vignes2020_8').style.zIndex = 408;
+        map.getPane('pane_Vignes2020_8').style['mix-blend-mode'] = 'normal';
+        var layer_Vignes2020_8 = new L.geoJson(json_Vignes2020_8, {
+            attribution: '',
+            interactive: true,
+            dataVar: 'json_Vignes2020_8',
+            layerName: 'layer_Vignes2020_8',
+            pane: 'pane_Vignes2020_8',
+            onEachFeature: pop_Vignes2020_8,
+            style: style_Vignes2020_8_0,
+        });
+        bounds_group.addLayer(layer_Vignes2020_8);
+        function pop_Nuagedepesticides2020_9(feature, layer) {
+            var popupContent = '<table>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['fid'] !== null ? autolinker.link(String(feature.properties['fid']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['anneau'] !== null ? autolinker.link(String(feature.properties['anneau']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['annee'] !== null ? autolinker.link(String(feature.properties['annee']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['nom_annee'] !== null ? autolinker.link(String(feature.properties['nom_annee']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['debut'] !== null ? autolinker.link(String(feature.properties['debut']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['fin'] !== null ? autolinker.link(String(feature.properties['fin']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                </table>';
+            var content = removeEmptyRowsFromPopupContent(popupContent, feature);
+			layer.on('popupopen', function(e) {
+				addClassToPopupIfMedia(content, e.popup);
+			});
+			layer.bindPopup(content, { maxHeight: 400 });
+        }
+
+        function style_Nuagedepesticides2020_9_0(feature) {
+            switch(String(feature.properties['anneau'])) {
+                case '0-20 m':
+                    return {
+                pane: 'pane_Nuagedepesticides2020_9',
+                stroke: false, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(196,42,18,0.8823529411764706)',
+                interactive: true,
+            }
+                    break;
+                case '20-100 m':
+                    return {
+                pane: 'pane_Nuagedepesticides2020_9',
+                stroke: false, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(239,125,34,0.6666666666666666)',
+                interactive: true,
+            }
+                    break;
+                case '100-200 m':
+                    return {
+                pane: 'pane_Nuagedepesticides2020_9',
+                stroke: false, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(255,210,122,0.5490196078431373)',
+                interactive: true,
+            }
+                    break;
+            }
+        }
+        map.createPane('pane_Nuagedepesticides2020_9');
+        map.getPane('pane_Nuagedepesticides2020_9').style.zIndex = 409;
+        map.getPane('pane_Nuagedepesticides2020_9').style['mix-blend-mode'] = 'normal';
+        var layer_Nuagedepesticides2020_9 = new L.geoJson(json_Nuagedepesticides2020_9, {
+            attribution: '',
+            interactive: true,
+            dataVar: 'json_Nuagedepesticides2020_9',
+            layerName: 'layer_Nuagedepesticides2020_9',
+            pane: 'pane_Nuagedepesticides2020_9',
+            onEachFeature: pop_Nuagedepesticides2020_9,
+            style: style_Nuagedepesticides2020_9_0,
+        });
+        bounds_group.addLayer(layer_Nuagedepesticides2020_9);
+        function pop_Vignesaujourdhui_10(feature, layer) {
+            var popupContent = '<table>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['fid'] !== null ? autolinker.link(String(feature.properties['fid']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['id'] !== null ? autolinker.link(String(feature.properties['id']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['num_ilot'] !== null ? autolinker.link(String(feature.properties['num_ilot']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['commune'] !== null ? autolinker.link(String(feature.properties['commune']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['forme_juri'] !== null ? autolinker.link(String(feature.properties['forme_juri']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['surf_decla'] !== null ? autolinker.link(String(feature.properties['surf_decla']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['dep_rattac'] !== null ? autolinker.link(String(feature.properties['dep_rattac']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['surf_graph'] !== null ? autolinker.link(String(feature.properties['surf_graph']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['surf_cultu'] !== null ? autolinker.link(String(feature.properties['surf_cultu']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['code_cultu'] !== null ? autolinker.link(String(feature.properties['code_cultu']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['nom_cultu'] !== null ? autolinker.link(String(feature.properties['nom_cultu']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['annee'] !== null ? autolinker.link(String(feature.properties['annee']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['nom_annee'] !== null ? autolinker.link(String(feature.properties['nom_annee']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['debut'] !== null ? autolinker.link(String(feature.properties['debut']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['fin'] !== null ? autolinker.link(String(feature.properties['fin']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['id_parcel'] !== null ? autolinker.link(String(feature.properties['id_parcel']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['surf_parc'] !== null ? autolinker.link(String(feature.properties['surf_parc']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['code_group'] !== null ? autolinker.link(String(feature.properties['code_group']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['culture_d1'] !== null ? autolinker.link(String(feature.properties['culture_d1']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['culture_d2'] !== null ? autolinker.link(String(feature.properties['culture_d2']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['num_parcel'] !== null ? autolinker.link(String(feature.properties['num_parcel']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['cat_cult_p'] !== null ? autolinker.link(String(feature.properties['cat_cult_p']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['precision'] !== null ? autolinker.link(String(feature.properties['precision']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['gcp'] !== null ? autolinker.link(String(feature.properties['gcp']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['pp'] !== null ? autolinker.link(String(feature.properties['pp']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['bio'] !== null ? autolinker.link(String(feature.properties['bio']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['iae'] !== null ? autolinker.link(String(feature.properties['iae']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                </table>';
+            var content = removeEmptyRowsFromPopupContent(popupContent, feature);
+			layer.on('popupopen', function(e) {
+				addClassToPopupIfMedia(content, e.popup);
+			});
+			layer.bindPopup(content, { maxHeight: 400 });
+        }
+
+        function style_Vignesaujourdhui_10_0() {
+            return {
+                pane: 'pane_Vignesaujourdhui_10',
+                stroke: false, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(95,138,47,0.9019607843137255)',
+                interactive: true,
+            }
+        }
+        map.createPane('pane_Vignesaujourdhui_10');
+        map.getPane('pane_Vignesaujourdhui_10').style.zIndex = 410;
+        map.getPane('pane_Vignesaujourdhui_10').style['mix-blend-mode'] = 'normal';
+        var layer_Vignesaujourdhui_10 = new L.geoJson(json_Vignesaujourdhui_10, {
+            attribution: '',
+            interactive: true,
+            dataVar: 'json_Vignesaujourdhui_10',
+            layerName: 'layer_Vignesaujourdhui_10',
+            pane: 'pane_Vignesaujourdhui_10',
+            onEachFeature: pop_Vignesaujourdhui_10,
+            style: style_Vignesaujourdhui_10_0,
+        });
+        bounds_group.addLayer(layer_Vignesaujourdhui_10);
+        map.addLayer(layer_Vignesaujourdhui_10);
+        function pop_Nuagedepesticidesaujourdhui_11(feature, layer) {
+            var popupContent = '<table>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['fid'] !== null ? autolinker.link(String(feature.properties['fid']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['anneau'] !== null ? autolinker.link(String(feature.properties['anneau']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['annee'] !== null ? autolinker.link(String(feature.properties['annee']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['nom_annee'] !== null ? autolinker.link(String(feature.properties['nom_annee']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['debut'] !== null ? autolinker.link(String(feature.properties['debut']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                    <tr>\
+                        <td colspan="2">' + (feature.properties['fin'] !== null ? autolinker.link(String(feature.properties['fin']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
+                    </tr>\
+                </table>';
+            var content = removeEmptyRowsFromPopupContent(popupContent, feature);
+			layer.on('popupopen', function(e) {
+				addClassToPopupIfMedia(content, e.popup);
+			});
+			layer.bindPopup(content, { maxHeight: 400 });
+        }
+
+        function style_Nuagedepesticidesaujourdhui_11_0(feature) {
+            switch(String(feature.properties['anneau'])) {
+                case '0-20 m':
+                    return {
+                pane: 'pane_Nuagedepesticidesaujourdhui_11',
+                stroke: false, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(196,42,18,0.8823529411764706)',
+                interactive: true,
+            }
+                    break;
+                case '20-100 m':
+                    return {
+                pane: 'pane_Nuagedepesticidesaujourdhui_11',
+                stroke: false, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(239,125,34,0.6666666666666666)',
+                interactive: true,
+            }
+                    break;
+                case '100-200 m':
+                    return {
+                pane: 'pane_Nuagedepesticidesaujourdhui_11',
+                stroke: false, 
+                fill: true,
+                fillOpacity: 1,
+                fillColor: 'rgba(255,210,122,0.5490196078431373)',
+                interactive: true,
+            }
+                    break;
+            }
+        }
+        map.createPane('pane_Nuagedepesticidesaujourdhui_11');
+        map.getPane('pane_Nuagedepesticidesaujourdhui_11').style.zIndex = 411;
+        map.getPane('pane_Nuagedepesticidesaujourdhui_11').style['mix-blend-mode'] = 'normal';
+        var layer_Nuagedepesticidesaujourdhui_11 = new L.geoJson(json_Nuagedepesticidesaujourdhui_11, {
+            attribution: '',
+            interactive: true,
+            dataVar: 'json_Nuagedepesticidesaujourdhui_11',
+            layerName: 'layer_Nuagedepesticidesaujourdhui_11',
+            pane: 'pane_Nuagedepesticidesaujourdhui_11',
+            onEachFeature: pop_Nuagedepesticidesaujourdhui_11,
+            style: style_Nuagedepesticidesaujourdhui_11_0,
+        });
+        bounds_group.addLayer(layer_Nuagedepesticidesaujourdhui_11);
+        map.addLayer(layer_Nuagedepesticidesaujourdhui_11);
+        function pop_Btimentsdhabitation_12(feature, layer) {
             var popupContent = '<table>\
                     <tr>\
                         <td colspan="2">' + (feature.properties['fid'] !== null ? autolinker.link(String(feature.properties['fid']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
@@ -372,11 +1214,11 @@
 			layer.bindPopup(content, { maxHeight: 400 });
         }
 
-        function style_Btimentsdhabitation_2_0(feature) {
+        function style_Btimentsdhabitation_12_0(feature) {
             switch(String(feature.properties['classe'])) {
                 case 'a) moins de 10 m':
                     return {
-                pane: 'pane_Btimentsdhabitation_2',
+                pane: 'pane_Btimentsdhabitation_12',
                 opacity: 1,
                 color: 'rgba(80,80,80,1.0)',
                 dashArray: '',
@@ -391,7 +1233,7 @@
                     break;
                 case 'b) 10 à 20 m':
                     return {
-                pane: 'pane_Btimentsdhabitation_2',
+                pane: 'pane_Btimentsdhabitation_12',
                 opacity: 1,
                 color: 'rgba(80,80,80,1.0)',
                 dashArray: '',
@@ -406,7 +1248,7 @@
                     break;
                 case 'c) 20 à 50 m':
                     return {
-                pane: 'pane_Btimentsdhabitation_2',
+                pane: 'pane_Btimentsdhabitation_12',
                 opacity: 1,
                 color: 'rgba(80,80,80,1.0)',
                 dashArray: '',
@@ -421,7 +1263,7 @@
                     break;
                 case 'd) plus de 50 m':
                     return {
-                pane: 'pane_Btimentsdhabitation_2',
+                pane: 'pane_Btimentsdhabitation_12',
                 opacity: 1,
                 color: 'rgba(80,80,80,1.0)',
                 dashArray: '',
@@ -436,21 +1278,21 @@
                     break;
             }
         }
-        map.createPane('pane_Btimentsdhabitation_2');
-        map.getPane('pane_Btimentsdhabitation_2').style.zIndex = 402;
-        map.getPane('pane_Btimentsdhabitation_2').style['mix-blend-mode'] = 'normal';
-        var layer_Btimentsdhabitation_2 = new L.geoJson(json_Btimentsdhabitation_2, {
+        map.createPane('pane_Btimentsdhabitation_12');
+        map.getPane('pane_Btimentsdhabitation_12').style.zIndex = 412;
+        map.getPane('pane_Btimentsdhabitation_12').style['mix-blend-mode'] = 'normal';
+        var layer_Btimentsdhabitation_12 = new L.geoJson(json_Btimentsdhabitation_12, {
             attribution: '',
             interactive: true,
-            dataVar: 'json_Btimentsdhabitation_2',
-            layerName: 'layer_Btimentsdhabitation_2',
-            pane: 'pane_Btimentsdhabitation_2',
-            onEachFeature: pop_Btimentsdhabitation_2,
-            style: style_Btimentsdhabitation_2_0,
+            dataVar: 'json_Btimentsdhabitation_12',
+            layerName: 'layer_Btimentsdhabitation_12',
+            pane: 'pane_Btimentsdhabitation_12',
+            onEachFeature: pop_Btimentsdhabitation_12,
+            style: style_Btimentsdhabitation_12_0,
         });
-        bounds_group.addLayer(layer_Btimentsdhabitation_2);
-        map.addLayer(layer_Btimentsdhabitation_2);
-        function pop_tablissementsscolaires_3(feature, layer) {
+        bounds_group.addLayer(layer_Btimentsdhabitation_12);
+        map.addLayer(layer_Btimentsdhabitation_12);
+        function pop_tablissementsscolaires_13(feature, layer) {
             var popupContent = '<table>\
                     <tr>\
                         <td colspan="2">' + (feature.properties['fid'] !== null ? autolinker.link(String(feature.properties['fid']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
@@ -537,34 +1379,34 @@
 			});
 			layer.bindPopup(content, { maxHeight: 400 });
         }
-        function style_tablissementsscolaires_3_0(feature) {
+        function style_tablissementsscolaires_13_0(feature) {
             var context = {
                 feature: feature,
                 variables: {}
             };
             // Start of if blocks and style check logic
-            if (exp_tablissementsscolaires_3rule0_eval_expression(context)) {
+            if (exp_tablissementsscolaires_13rule0_eval_expression(context)) {
                   return {
-                pane: 'pane_tablissementsscolaires_3',
-                radius: 7.2,
+                pane: 'pane_tablissementsscolaires_13',
+                radius: 9.0,
                 opacity: 1,
                 color: 'rgba(255,255,255,1.0)',
                 dashArray: '',
                 lineCap: 'butt',
                 lineJoin: 'miter',
-                weight: 2.0,
+                weight: 3.0,
                 fill: true,
                 fillOpacity: 1,
-                fillColor: 'rgba(165,15,21,1.0)',
+                fillColor: 'rgba(74,20,140,1.0)',
                 interactive: true,
             };
                 }
-                else if (exp_tablissementsscolaires_3rule1_eval_expression(context)) {
+                else if (exp_tablissementsscolaires_13rule1_eval_expression(context)) {
                   return {
-                pane: 'pane_tablissementsscolaires_3',
-                radius: 7.2,
+                pane: 'pane_tablissementsscolaires_13',
+                radius: 9.0,
                 opacity: 1,
-                color: 'rgba(40,40,40,1.0)',
+                color: 'rgba(30,30,30,1.0)',
                 dashArray: '',
                 lineCap: 'butt',
                 lineJoin: 'miter',
@@ -579,868 +1421,30 @@
                 return {fill: false, stroke: false};
             }
         }
-        map.createPane('pane_tablissementsscolaires_3');
-        map.getPane('pane_tablissementsscolaires_3').style.zIndex = 403;
-        map.getPane('pane_tablissementsscolaires_3').style['mix-blend-mode'] = 'normal';
-        var layer_tablissementsscolaires_3 = new L.geoJson(json_tablissementsscolaires_3, {
+        map.createPane('pane_tablissementsscolaires_13');
+        map.getPane('pane_tablissementsscolaires_13').style.zIndex = 413;
+        map.getPane('pane_tablissementsscolaires_13').style['mix-blend-mode'] = 'normal';
+        var layer_tablissementsscolaires_13 = new L.geoJson(json_tablissementsscolaires_13, {
             attribution: '',
             interactive: true,
-            dataVar: 'json_tablissementsscolaires_3',
-            layerName: 'layer_tablissementsscolaires_3',
-            pane: 'pane_tablissementsscolaires_3',
-            onEachFeature: pop_tablissementsscolaires_3,
+            dataVar: 'json_tablissementsscolaires_13',
+            layerName: 'layer_tablissementsscolaires_13',
+            pane: 'pane_tablissementsscolaires_13',
+            onEachFeature: pop_tablissementsscolaires_13,
             pointToLayer: function (feature, latlng) {
                 var context = {
                     feature: feature,
                     variables: {}
                 };
-                return L.circleMarker(latlng, style_tablissementsscolaires_3_0(feature));
+                return L.circleMarker(latlng, style_tablissementsscolaires_13_0(feature));
             },
         });
-        bounds_group.addLayer(layer_tablissementsscolaires_3);
-        map.addLayer(layer_tablissementsscolaires_3);
-        function pop_Vignesdisparuesentre2015etaujourdhui_4(feature, layer) {
-            var popupContent = '<table>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['fid'] !== null ? autolinker.link(String(feature.properties['fid']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                </table>';
-            var content = removeEmptyRowsFromPopupContent(popupContent, feature);
-			layer.on('popupopen', function(e) {
-				addClassToPopupIfMedia(content, e.popup);
-			});
-			layer.bindPopup(content, { maxHeight: 400 });
-        }
+        var cluster_tablissementsscolaires_13 = new L.MarkerClusterGroup({showCoverageOnHover: false,
+            spiderfyDistanceMultiplier: 2});
+        cluster_tablissementsscolaires_13.addLayer(layer_tablissementsscolaires_13);
 
-        function style_Vignesdisparuesentre2015etaujourdhui_4_0() {
-            return {
-                pane: 'pane_Vignesdisparuesentre2015etaujourdhui_4',
-                opacity: 1,
-                color: 'rgba(40,90,170,1.0)',
-                dashArray: '',
-                lineCap: 'butt',
-                lineJoin: 'miter',
-                weight: 1.0, 
-                fill: true,
-                fillOpacity: 1,
-                fillColor: 'rgba(0,0,0,0.0)',
-                interactive: true,
-            }
-        }
-        map.createPane('pane_Vignesdisparuesentre2015etaujourdhui_4');
-        map.getPane('pane_Vignesdisparuesentre2015etaujourdhui_4').style.zIndex = 404;
-        map.getPane('pane_Vignesdisparuesentre2015etaujourdhui_4').style['mix-blend-mode'] = 'normal';
-        var layer_Vignesdisparuesentre2015etaujourdhui_4 = new L.geoJson(json_Vignesdisparuesentre2015etaujourdhui_4, {
-            attribution: '',
-            interactive: true,
-            dataVar: 'json_Vignesdisparuesentre2015etaujourdhui_4',
-            layerName: 'layer_Vignesdisparuesentre2015etaujourdhui_4',
-            pane: 'pane_Vignesdisparuesentre2015etaujourdhui_4',
-            onEachFeature: pop_Vignesdisparuesentre2015etaujourdhui_4,
-            style: style_Vignesdisparuesentre2015etaujourdhui_4_0,
-        });
-        bounds_group.addLayer(layer_Vignesdisparuesentre2015etaujourdhui_4);
-        map.addLayer(layer_Vignesdisparuesentre2015etaujourdhui_4);
-        function pop_Vignesapparuesentre2015etaujourdhui_5(feature, layer) {
-            var popupContent = '<table>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['fid'] !== null ? autolinker.link(String(feature.properties['fid']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                </table>';
-            var content = removeEmptyRowsFromPopupContent(popupContent, feature);
-			layer.on('popupopen', function(e) {
-				addClassToPopupIfMedia(content, e.popup);
-			});
-			layer.bindPopup(content, { maxHeight: 400 });
-        }
-
-        function style_Vignesapparuesentre2015etaujourdhui_5_0() {
-            return {
-                pane: 'pane_Vignesapparuesentre2015etaujourdhui_5',
-                opacity: 1,
-                color: 'rgba(140,20,35,1.0)',
-                dashArray: '',
-                lineCap: 'butt',
-                lineJoin: 'miter',
-                weight: 1.0, 
-                fill: true,
-                fillOpacity: 1,
-                fillColor: 'rgba(215,38,61,1.0)',
-                interactive: true,
-            }
-        }
-        map.createPane('pane_Vignesapparuesentre2015etaujourdhui_5');
-        map.getPane('pane_Vignesapparuesentre2015etaujourdhui_5').style.zIndex = 405;
-        map.getPane('pane_Vignesapparuesentre2015etaujourdhui_5').style['mix-blend-mode'] = 'normal';
-        var layer_Vignesapparuesentre2015etaujourdhui_5 = new L.geoJson(json_Vignesapparuesentre2015etaujourdhui_5, {
-            attribution: '',
-            interactive: true,
-            dataVar: 'json_Vignesapparuesentre2015etaujourdhui_5',
-            layerName: 'layer_Vignesapparuesentre2015etaujourdhui_5',
-            pane: 'pane_Vignesapparuesentre2015etaujourdhui_5',
-            onEachFeature: pop_Vignesapparuesentre2015etaujourdhui_5,
-            style: style_Vignesapparuesentre2015etaujourdhui_5_0,
-        });
-        bounds_group.addLayer(layer_Vignesapparuesentre2015etaujourdhui_5);
-        map.addLayer(layer_Vignesapparuesentre2015etaujourdhui_5);
-        function pop_Vignes2010_6(feature, layer) {
-            var popupContent = '<table>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['fid'] !== null ? autolinker.link(String(feature.properties['fid']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['id'] !== null ? autolinker.link(String(feature.properties['id']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['num_ilot'] !== null ? autolinker.link(String(feature.properties['num_ilot']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['commune'] !== null ? autolinker.link(String(feature.properties['commune']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['forme_juri'] !== null ? autolinker.link(String(feature.properties['forme_juri']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['surf_decla'] !== null ? autolinker.link(String(feature.properties['surf_decla']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['dep_rattac'] !== null ? autolinker.link(String(feature.properties['dep_rattac']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['surf_graph'] !== null ? autolinker.link(String(feature.properties['surf_graph']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['surf_cultu'] !== null ? autolinker.link(String(feature.properties['surf_cultu']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['code_cultu'] !== null ? autolinker.link(String(feature.properties['code_cultu']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['nom_cultu'] !== null ? autolinker.link(String(feature.properties['nom_cultu']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['annee'] !== null ? autolinker.link(String(feature.properties['annee']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['nom_annee'] !== null ? autolinker.link(String(feature.properties['nom_annee']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['debut'] !== null ? autolinker.link(String(feature.properties['debut']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['fin'] !== null ? autolinker.link(String(feature.properties['fin']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['id_parcel'] !== null ? autolinker.link(String(feature.properties['id_parcel']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['surf_parc'] !== null ? autolinker.link(String(feature.properties['surf_parc']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['code_group'] !== null ? autolinker.link(String(feature.properties['code_group']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['culture_d1'] !== null ? autolinker.link(String(feature.properties['culture_d1']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['culture_d2'] !== null ? autolinker.link(String(feature.properties['culture_d2']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['num_parcel'] !== null ? autolinker.link(String(feature.properties['num_parcel']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['cat_cult_p'] !== null ? autolinker.link(String(feature.properties['cat_cult_p']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['precision'] !== null ? autolinker.link(String(feature.properties['precision']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['gcp'] !== null ? autolinker.link(String(feature.properties['gcp']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['pp'] !== null ? autolinker.link(String(feature.properties['pp']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['bio'] !== null ? autolinker.link(String(feature.properties['bio']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['iae'] !== null ? autolinker.link(String(feature.properties['iae']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                </table>';
-            var content = removeEmptyRowsFromPopupContent(popupContent, feature);
-			layer.on('popupopen', function(e) {
-				addClassToPopupIfMedia(content, e.popup);
-			});
-			layer.bindPopup(content, { maxHeight: 400 });
-        }
-
-        function style_Vignes2010_6_0() {
-            return {
-                pane: 'pane_Vignes2010_6',
-                stroke: false, 
-                fill: true,
-                fillOpacity: 1,
-                fillColor: 'rgba(95,138,47,0.9019607843137255)',
-                interactive: true,
-            }
-        }
-        map.createPane('pane_Vignes2010_6');
-        map.getPane('pane_Vignes2010_6').style.zIndex = 406;
-        map.getPane('pane_Vignes2010_6').style['mix-blend-mode'] = 'normal';
-        var layer_Vignes2010_6 = new L.geoJson(json_Vignes2010_6, {
-            attribution: '',
-            interactive: true,
-            dataVar: 'json_Vignes2010_6',
-            layerName: 'layer_Vignes2010_6',
-            pane: 'pane_Vignes2010_6',
-            onEachFeature: pop_Vignes2010_6,
-            style: style_Vignes2010_6_0,
-        });
-        bounds_group.addLayer(layer_Vignes2010_6);
-        function pop_Nuagedepesticides2010_7(feature, layer) {
-            var popupContent = '<table>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['fid'] !== null ? autolinker.link(String(feature.properties['fid']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['anneau'] !== null ? autolinker.link(String(feature.properties['anneau']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['annee'] !== null ? autolinker.link(String(feature.properties['annee']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['nom_annee'] !== null ? autolinker.link(String(feature.properties['nom_annee']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['debut'] !== null ? autolinker.link(String(feature.properties['debut']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['fin'] !== null ? autolinker.link(String(feature.properties['fin']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                </table>';
-            var content = removeEmptyRowsFromPopupContent(popupContent, feature);
-			layer.on('popupopen', function(e) {
-				addClassToPopupIfMedia(content, e.popup);
-			});
-			layer.bindPopup(content, { maxHeight: 400 });
-        }
-
-        function style_Nuagedepesticides2010_7_0(feature) {
-            switch(String(feature.properties['anneau'])) {
-                case '0-20 m':
-                    return {
-                pane: 'pane_Nuagedepesticides2010_7',
-                stroke: false, 
-                fill: true,
-                fillOpacity: 1,
-                fillColor: 'rgba(196,42,18,0.8823529411764706)',
-                interactive: true,
-            }
-                    break;
-                case '20-100 m':
-                    return {
-                pane: 'pane_Nuagedepesticides2010_7',
-                stroke: false, 
-                fill: true,
-                fillOpacity: 1,
-                fillColor: 'rgba(239,125,34,0.6666666666666666)',
-                interactive: true,
-            }
-                    break;
-                case '100-200 m':
-                    return {
-                pane: 'pane_Nuagedepesticides2010_7',
-                stroke: false, 
-                fill: true,
-                fillOpacity: 1,
-                fillColor: 'rgba(255,210,122,0.5490196078431373)',
-                interactive: true,
-            }
-                    break;
-            }
-        }
-        map.createPane('pane_Nuagedepesticides2010_7');
-        map.getPane('pane_Nuagedepesticides2010_7').style.zIndex = 407;
-        map.getPane('pane_Nuagedepesticides2010_7').style['mix-blend-mode'] = 'normal';
-        var layer_Nuagedepesticides2010_7 = new L.geoJson(json_Nuagedepesticides2010_7, {
-            attribution: '',
-            interactive: true,
-            dataVar: 'json_Nuagedepesticides2010_7',
-            layerName: 'layer_Nuagedepesticides2010_7',
-            pane: 'pane_Nuagedepesticides2010_7',
-            onEachFeature: pop_Nuagedepesticides2010_7,
-            style: style_Nuagedepesticides2010_7_0,
-        });
-        bounds_group.addLayer(layer_Nuagedepesticides2010_7);
-        function pop_Vignes2015_8(feature, layer) {
-            var popupContent = '<table>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['fid'] !== null ? autolinker.link(String(feature.properties['fid']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['id'] !== null ? autolinker.link(String(feature.properties['id']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['num_ilot'] !== null ? autolinker.link(String(feature.properties['num_ilot']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['commune'] !== null ? autolinker.link(String(feature.properties['commune']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['forme_juri'] !== null ? autolinker.link(String(feature.properties['forme_juri']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['surf_decla'] !== null ? autolinker.link(String(feature.properties['surf_decla']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['dep_rattac'] !== null ? autolinker.link(String(feature.properties['dep_rattac']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['surf_graph'] !== null ? autolinker.link(String(feature.properties['surf_graph']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['surf_cultu'] !== null ? autolinker.link(String(feature.properties['surf_cultu']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['code_cultu'] !== null ? autolinker.link(String(feature.properties['code_cultu']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['nom_cultu'] !== null ? autolinker.link(String(feature.properties['nom_cultu']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['annee'] !== null ? autolinker.link(String(feature.properties['annee']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['nom_annee'] !== null ? autolinker.link(String(feature.properties['nom_annee']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['debut'] !== null ? autolinker.link(String(feature.properties['debut']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['fin'] !== null ? autolinker.link(String(feature.properties['fin']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['id_parcel'] !== null ? autolinker.link(String(feature.properties['id_parcel']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['surf_parc'] !== null ? autolinker.link(String(feature.properties['surf_parc']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['code_group'] !== null ? autolinker.link(String(feature.properties['code_group']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['culture_d1'] !== null ? autolinker.link(String(feature.properties['culture_d1']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['culture_d2'] !== null ? autolinker.link(String(feature.properties['culture_d2']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['num_parcel'] !== null ? autolinker.link(String(feature.properties['num_parcel']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['cat_cult_p'] !== null ? autolinker.link(String(feature.properties['cat_cult_p']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['precision'] !== null ? autolinker.link(String(feature.properties['precision']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['gcp'] !== null ? autolinker.link(String(feature.properties['gcp']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['pp'] !== null ? autolinker.link(String(feature.properties['pp']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['bio'] !== null ? autolinker.link(String(feature.properties['bio']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['iae'] !== null ? autolinker.link(String(feature.properties['iae']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                </table>';
-            var content = removeEmptyRowsFromPopupContent(popupContent, feature);
-			layer.on('popupopen', function(e) {
-				addClassToPopupIfMedia(content, e.popup);
-			});
-			layer.bindPopup(content, { maxHeight: 400 });
-        }
-
-        function style_Vignes2015_8_0() {
-            return {
-                pane: 'pane_Vignes2015_8',
-                stroke: false, 
-                fill: true,
-                fillOpacity: 1,
-                fillColor: 'rgba(95,138,47,0.9019607843137255)',
-                interactive: true,
-            }
-        }
-        map.createPane('pane_Vignes2015_8');
-        map.getPane('pane_Vignes2015_8').style.zIndex = 408;
-        map.getPane('pane_Vignes2015_8').style['mix-blend-mode'] = 'normal';
-        var layer_Vignes2015_8 = new L.geoJson(json_Vignes2015_8, {
-            attribution: '',
-            interactive: true,
-            dataVar: 'json_Vignes2015_8',
-            layerName: 'layer_Vignes2015_8',
-            pane: 'pane_Vignes2015_8',
-            onEachFeature: pop_Vignes2015_8,
-            style: style_Vignes2015_8_0,
-        });
-        bounds_group.addLayer(layer_Vignes2015_8);
-        function pop_Nuagedepesticides2015_9(feature, layer) {
-            var popupContent = '<table>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['fid'] !== null ? autolinker.link(String(feature.properties['fid']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['anneau'] !== null ? autolinker.link(String(feature.properties['anneau']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['annee'] !== null ? autolinker.link(String(feature.properties['annee']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['nom_annee'] !== null ? autolinker.link(String(feature.properties['nom_annee']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['debut'] !== null ? autolinker.link(String(feature.properties['debut']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['fin'] !== null ? autolinker.link(String(feature.properties['fin']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                </table>';
-            var content = removeEmptyRowsFromPopupContent(popupContent, feature);
-			layer.on('popupopen', function(e) {
-				addClassToPopupIfMedia(content, e.popup);
-			});
-			layer.bindPopup(content, { maxHeight: 400 });
-        }
-
-        function style_Nuagedepesticides2015_9_0(feature) {
-            switch(String(feature.properties['anneau'])) {
-                case '0-20 m':
-                    return {
-                pane: 'pane_Nuagedepesticides2015_9',
-                stroke: false, 
-                fill: true,
-                fillOpacity: 1,
-                fillColor: 'rgba(196,42,18,0.8823529411764706)',
-                interactive: true,
-            }
-                    break;
-                case '20-100 m':
-                    return {
-                pane: 'pane_Nuagedepesticides2015_9',
-                stroke: false, 
-                fill: true,
-                fillOpacity: 1,
-                fillColor: 'rgba(239,125,34,0.6666666666666666)',
-                interactive: true,
-            }
-                    break;
-                case '100-200 m':
-                    return {
-                pane: 'pane_Nuagedepesticides2015_9',
-                stroke: false, 
-                fill: true,
-                fillOpacity: 1,
-                fillColor: 'rgba(255,210,122,0.5490196078431373)',
-                interactive: true,
-            }
-                    break;
-            }
-        }
-        map.createPane('pane_Nuagedepesticides2015_9');
-        map.getPane('pane_Nuagedepesticides2015_9').style.zIndex = 409;
-        map.getPane('pane_Nuagedepesticides2015_9').style['mix-blend-mode'] = 'normal';
-        var layer_Nuagedepesticides2015_9 = new L.geoJson(json_Nuagedepesticides2015_9, {
-            attribution: '',
-            interactive: true,
-            dataVar: 'json_Nuagedepesticides2015_9',
-            layerName: 'layer_Nuagedepesticides2015_9',
-            pane: 'pane_Nuagedepesticides2015_9',
-            onEachFeature: pop_Nuagedepesticides2015_9,
-            style: style_Nuagedepesticides2015_9_0,
-        });
-        bounds_group.addLayer(layer_Nuagedepesticides2015_9);
-        function pop_Vignes2020_10(feature, layer) {
-            var popupContent = '<table>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['fid'] !== null ? autolinker.link(String(feature.properties['fid']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['id'] !== null ? autolinker.link(String(feature.properties['id']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['num_ilot'] !== null ? autolinker.link(String(feature.properties['num_ilot']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['commune'] !== null ? autolinker.link(String(feature.properties['commune']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['forme_juri'] !== null ? autolinker.link(String(feature.properties['forme_juri']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['surf_decla'] !== null ? autolinker.link(String(feature.properties['surf_decla']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['dep_rattac'] !== null ? autolinker.link(String(feature.properties['dep_rattac']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['surf_graph'] !== null ? autolinker.link(String(feature.properties['surf_graph']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['surf_cultu'] !== null ? autolinker.link(String(feature.properties['surf_cultu']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['code_cultu'] !== null ? autolinker.link(String(feature.properties['code_cultu']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['nom_cultu'] !== null ? autolinker.link(String(feature.properties['nom_cultu']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['annee'] !== null ? autolinker.link(String(feature.properties['annee']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['nom_annee'] !== null ? autolinker.link(String(feature.properties['nom_annee']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['debut'] !== null ? autolinker.link(String(feature.properties['debut']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['fin'] !== null ? autolinker.link(String(feature.properties['fin']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['id_parcel'] !== null ? autolinker.link(String(feature.properties['id_parcel']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['surf_parc'] !== null ? autolinker.link(String(feature.properties['surf_parc']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['code_group'] !== null ? autolinker.link(String(feature.properties['code_group']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['culture_d1'] !== null ? autolinker.link(String(feature.properties['culture_d1']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['culture_d2'] !== null ? autolinker.link(String(feature.properties['culture_d2']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['num_parcel'] !== null ? autolinker.link(String(feature.properties['num_parcel']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['cat_cult_p'] !== null ? autolinker.link(String(feature.properties['cat_cult_p']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['precision'] !== null ? autolinker.link(String(feature.properties['precision']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['gcp'] !== null ? autolinker.link(String(feature.properties['gcp']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['pp'] !== null ? autolinker.link(String(feature.properties['pp']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['bio'] !== null ? autolinker.link(String(feature.properties['bio']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['iae'] !== null ? autolinker.link(String(feature.properties['iae']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                </table>';
-            var content = removeEmptyRowsFromPopupContent(popupContent, feature);
-			layer.on('popupopen', function(e) {
-				addClassToPopupIfMedia(content, e.popup);
-			});
-			layer.bindPopup(content, { maxHeight: 400 });
-        }
-
-        function style_Vignes2020_10_0() {
-            return {
-                pane: 'pane_Vignes2020_10',
-                stroke: false, 
-                fill: true,
-                fillOpacity: 1,
-                fillColor: 'rgba(95,138,47,0.9019607843137255)',
-                interactive: true,
-            }
-        }
-        map.createPane('pane_Vignes2020_10');
-        map.getPane('pane_Vignes2020_10').style.zIndex = 410;
-        map.getPane('pane_Vignes2020_10').style['mix-blend-mode'] = 'normal';
-        var layer_Vignes2020_10 = new L.geoJson(json_Vignes2020_10, {
-            attribution: '',
-            interactive: true,
-            dataVar: 'json_Vignes2020_10',
-            layerName: 'layer_Vignes2020_10',
-            pane: 'pane_Vignes2020_10',
-            onEachFeature: pop_Vignes2020_10,
-            style: style_Vignes2020_10_0,
-        });
-        bounds_group.addLayer(layer_Vignes2020_10);
-        function pop_Nuagedepesticides2020_11(feature, layer) {
-            var popupContent = '<table>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['fid'] !== null ? autolinker.link(String(feature.properties['fid']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['anneau'] !== null ? autolinker.link(String(feature.properties['anneau']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['annee'] !== null ? autolinker.link(String(feature.properties['annee']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['nom_annee'] !== null ? autolinker.link(String(feature.properties['nom_annee']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['debut'] !== null ? autolinker.link(String(feature.properties['debut']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['fin'] !== null ? autolinker.link(String(feature.properties['fin']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                </table>';
-            var content = removeEmptyRowsFromPopupContent(popupContent, feature);
-			layer.on('popupopen', function(e) {
-				addClassToPopupIfMedia(content, e.popup);
-			});
-			layer.bindPopup(content, { maxHeight: 400 });
-        }
-
-        function style_Nuagedepesticides2020_11_0(feature) {
-            switch(String(feature.properties['anneau'])) {
-                case '0-20 m':
-                    return {
-                pane: 'pane_Nuagedepesticides2020_11',
-                stroke: false, 
-                fill: true,
-                fillOpacity: 1,
-                fillColor: 'rgba(196,42,18,0.8823529411764706)',
-                interactive: true,
-            }
-                    break;
-                case '20-100 m':
-                    return {
-                pane: 'pane_Nuagedepesticides2020_11',
-                stroke: false, 
-                fill: true,
-                fillOpacity: 1,
-                fillColor: 'rgba(239,125,34,0.6666666666666666)',
-                interactive: true,
-            }
-                    break;
-                case '100-200 m':
-                    return {
-                pane: 'pane_Nuagedepesticides2020_11',
-                stroke: false, 
-                fill: true,
-                fillOpacity: 1,
-                fillColor: 'rgba(255,210,122,0.5490196078431373)',
-                interactive: true,
-            }
-                    break;
-            }
-        }
-        map.createPane('pane_Nuagedepesticides2020_11');
-        map.getPane('pane_Nuagedepesticides2020_11').style.zIndex = 411;
-        map.getPane('pane_Nuagedepesticides2020_11').style['mix-blend-mode'] = 'normal';
-        var layer_Nuagedepesticides2020_11 = new L.geoJson(json_Nuagedepesticides2020_11, {
-            attribution: '',
-            interactive: true,
-            dataVar: 'json_Nuagedepesticides2020_11',
-            layerName: 'layer_Nuagedepesticides2020_11',
-            pane: 'pane_Nuagedepesticides2020_11',
-            onEachFeature: pop_Nuagedepesticides2020_11,
-            style: style_Nuagedepesticides2020_11_0,
-        });
-        bounds_group.addLayer(layer_Nuagedepesticides2020_11);
-        function pop_Vignesaujourdhui_12(feature, layer) {
-            var popupContent = '<table>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['fid'] !== null ? autolinker.link(String(feature.properties['fid']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['id'] !== null ? autolinker.link(String(feature.properties['id']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['num_ilot'] !== null ? autolinker.link(String(feature.properties['num_ilot']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['commune'] !== null ? autolinker.link(String(feature.properties['commune']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['forme_juri'] !== null ? autolinker.link(String(feature.properties['forme_juri']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['surf_decla'] !== null ? autolinker.link(String(feature.properties['surf_decla']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['dep_rattac'] !== null ? autolinker.link(String(feature.properties['dep_rattac']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['surf_graph'] !== null ? autolinker.link(String(feature.properties['surf_graph']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['surf_cultu'] !== null ? autolinker.link(String(feature.properties['surf_cultu']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['code_cultu'] !== null ? autolinker.link(String(feature.properties['code_cultu']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['nom_cultu'] !== null ? autolinker.link(String(feature.properties['nom_cultu']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['annee'] !== null ? autolinker.link(String(feature.properties['annee']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['nom_annee'] !== null ? autolinker.link(String(feature.properties['nom_annee']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['debut'] !== null ? autolinker.link(String(feature.properties['debut']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['fin'] !== null ? autolinker.link(String(feature.properties['fin']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['id_parcel'] !== null ? autolinker.link(String(feature.properties['id_parcel']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['surf_parc'] !== null ? autolinker.link(String(feature.properties['surf_parc']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['code_group'] !== null ? autolinker.link(String(feature.properties['code_group']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['culture_d1'] !== null ? autolinker.link(String(feature.properties['culture_d1']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['culture_d2'] !== null ? autolinker.link(String(feature.properties['culture_d2']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['num_parcel'] !== null ? autolinker.link(String(feature.properties['num_parcel']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['cat_cult_p'] !== null ? autolinker.link(String(feature.properties['cat_cult_p']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['precision'] !== null ? autolinker.link(String(feature.properties['precision']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['gcp'] !== null ? autolinker.link(String(feature.properties['gcp']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['pp'] !== null ? autolinker.link(String(feature.properties['pp']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['bio'] !== null ? autolinker.link(String(feature.properties['bio']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['iae'] !== null ? autolinker.link(String(feature.properties['iae']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                </table>';
-            var content = removeEmptyRowsFromPopupContent(popupContent, feature);
-			layer.on('popupopen', function(e) {
-				addClassToPopupIfMedia(content, e.popup);
-			});
-			layer.bindPopup(content, { maxHeight: 400 });
-        }
-
-        function style_Vignesaujourdhui_12_0() {
-            return {
-                pane: 'pane_Vignesaujourdhui_12',
-                stroke: false, 
-                fill: true,
-                fillOpacity: 1,
-                fillColor: 'rgba(95,138,47,0.9019607843137255)',
-                interactive: true,
-            }
-        }
-        map.createPane('pane_Vignesaujourdhui_12');
-        map.getPane('pane_Vignesaujourdhui_12').style.zIndex = 412;
-        map.getPane('pane_Vignesaujourdhui_12').style['mix-blend-mode'] = 'normal';
-        var layer_Vignesaujourdhui_12 = new L.geoJson(json_Vignesaujourdhui_12, {
-            attribution: '',
-            interactive: true,
-            dataVar: 'json_Vignesaujourdhui_12',
-            layerName: 'layer_Vignesaujourdhui_12',
-            pane: 'pane_Vignesaujourdhui_12',
-            onEachFeature: pop_Vignesaujourdhui_12,
-            style: style_Vignesaujourdhui_12_0,
-        });
-        bounds_group.addLayer(layer_Vignesaujourdhui_12);
-        map.addLayer(layer_Vignesaujourdhui_12);
-        function pop_Nuagedepesticidesaujourdhui_13(feature, layer) {
-            var popupContent = '<table>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['fid'] !== null ? autolinker.link(String(feature.properties['fid']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['anneau'] !== null ? autolinker.link(String(feature.properties['anneau']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['annee'] !== null ? autolinker.link(String(feature.properties['annee']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['nom_annee'] !== null ? autolinker.link(String(feature.properties['nom_annee']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['debut'] !== null ? autolinker.link(String(feature.properties['debut']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                    <tr>\
-                        <td colspan="2">' + (feature.properties['fin'] !== null ? autolinker.link(String(feature.properties['fin']).replace(/'/g, '\'').toLocaleString()) : '') + '</td>\
-                    </tr>\
-                </table>';
-            var content = removeEmptyRowsFromPopupContent(popupContent, feature);
-			layer.on('popupopen', function(e) {
-				addClassToPopupIfMedia(content, e.popup);
-			});
-			layer.bindPopup(content, { maxHeight: 400 });
-        }
-
-        function style_Nuagedepesticidesaujourdhui_13_0(feature) {
-            switch(String(feature.properties['anneau'])) {
-                case '0-20 m':
-                    return {
-                pane: 'pane_Nuagedepesticidesaujourdhui_13',
-                stroke: false, 
-                fill: true,
-                fillOpacity: 1,
-                fillColor: 'rgba(196,42,18,0.8823529411764706)',
-                interactive: true,
-            }
-                    break;
-                case '20-100 m':
-                    return {
-                pane: 'pane_Nuagedepesticidesaujourdhui_13',
-                stroke: false, 
-                fill: true,
-                fillOpacity: 1,
-                fillColor: 'rgba(239,125,34,0.6666666666666666)',
-                interactive: true,
-            }
-                    break;
-                case '100-200 m':
-                    return {
-                pane: 'pane_Nuagedepesticidesaujourdhui_13',
-                stroke: false, 
-                fill: true,
-                fillOpacity: 1,
-                fillColor: 'rgba(255,210,122,0.5490196078431373)',
-                interactive: true,
-            }
-                    break;
-            }
-        }
-        map.createPane('pane_Nuagedepesticidesaujourdhui_13');
-        map.getPane('pane_Nuagedepesticidesaujourdhui_13').style.zIndex = 413;
-        map.getPane('pane_Nuagedepesticidesaujourdhui_13').style['mix-blend-mode'] = 'normal';
-        var layer_Nuagedepesticidesaujourdhui_13 = new L.geoJson(json_Nuagedepesticidesaujourdhui_13, {
-            attribution: '',
-            interactive: true,
-            dataVar: 'json_Nuagedepesticidesaujourdhui_13',
-            layerName: 'layer_Nuagedepesticidesaujourdhui_13',
-            pane: 'pane_Nuagedepesticidesaujourdhui_13',
-            onEachFeature: pop_Nuagedepesticidesaujourdhui_13,
-            style: style_Nuagedepesticidesaujourdhui_13_0,
-        });
-        bounds_group.addLayer(layer_Nuagedepesticidesaujourdhui_13);
-        map.addLayer(layer_Nuagedepesticidesaujourdhui_13);
+        bounds_group.addLayer(layer_tablissementsscolaires_13);
+        cluster_tablissementsscolaires_13.addTo(map);
         function pop_Nomsdescommunes_14(feature, layer) {
             var popupContent = '<table>\
                     <tr>\
@@ -1640,24 +1644,24 @@
         });
         var overlaysTree = [
             {label: '<img src="Nomsdescommunes_14.png" /> Noms des communes', layer: layer_Nomsdescommunes_14},
-        {label: '<b>Aujourd&#39;hui</b>', collapsed: true, selectAllCheckbox: true, children: [
-            {label: 'Nuage de pesticides aujourd\'hui<br /><table><tr><td style="text-align: center;"><img src="Nuagedepesticidesaujourdhui_13_Nuage0à20m0.png" /></td><td>Nuage 0 à 20 m</td></tr><tr><td style="text-align: center;"><img src="Nuagedepesticidesaujourdhui_13_Nuage20à100m1.png" /></td><td>Nuage 20 à 100 m</td></tr><tr><td style="text-align: center;"><img src="Nuagedepesticidesaujourdhui_13_Nuage100à200m2.png" /></td><td>Nuage 100 à 200 m</td></tr></table>', layer: layer_Nuagedepesticidesaujourdhui_13},
-            {label: '<img src="Vignesaujourdhui_12.png" /> Vignes aujourd\'hui', layer: layer_Vignesaujourdhui_12},]},
-        {label: '<b>2020</b>', collapsed: true, selectAllCheckbox: true, children: [
-            {label: 'Nuage de pesticides 2020<br /><table><tr><td style="text-align: center;"><img src="Nuagedepesticides2020_11_Nuage0à20m0.png" /></td><td>Nuage 0 à 20 m</td></tr><tr><td style="text-align: center;"><img src="Nuagedepesticides2020_11_Nuage20à100m1.png" /></td><td>Nuage 20 à 100 m</td></tr><tr><td style="text-align: center;"><img src="Nuagedepesticides2020_11_Nuage100à200m2.png" /></td><td>Nuage 100 à 200 m</td></tr></table>', layer: layer_Nuagedepesticides2020_11},
-            {label: '<img src="Vignes2020_10.png" /> Vignes 2020', layer: layer_Vignes2020_10},]},
-        {label: '<b>2015</b>', collapsed: true, selectAllCheckbox: true, children: [
-            {label: 'Nuage de pesticides 2015<br /><table><tr><td style="text-align: center;"><img src="Nuagedepesticides2015_9_Nuage0à20m0.png" /></td><td>Nuage 0 à 20 m</td></tr><tr><td style="text-align: center;"><img src="Nuagedepesticides2015_9_Nuage20à100m1.png" /></td><td>Nuage 20 à 100 m</td></tr><tr><td style="text-align: center;"><img src="Nuagedepesticides2015_9_Nuage100à200m2.png" /></td><td>Nuage 100 à 200 m</td></tr></table>', layer: layer_Nuagedepesticides2015_9},
-            {label: '<img src="Vignes2015_8.png" /> Vignes 2015', layer: layer_Vignes2015_8},]},
-        {label: '<b>2010</b>', collapsed: true, selectAllCheckbox: true, children: [
-            {label: 'Nuage de pesticides 2010<br /><table><tr><td style="text-align: center;"><img src="Nuagedepesticides2010_7_Nuage0à20m0.png" /></td><td>Nuage 0 à 20 m</td></tr><tr><td style="text-align: center;"><img src="Nuagedepesticides2010_7_Nuage20à100m1.png" /></td><td>Nuage 20 à 100 m</td></tr><tr><td style="text-align: center;"><img src="Nuagedepesticides2010_7_Nuage100à200m2.png" /></td><td>Nuage 100 à 200 m</td></tr></table>', layer: layer_Nuagedepesticides2010_7},
-            {label: '<img src="Vignes2010_6.png" /> Vignes 2010', layer: layer_Vignes2010_6},]},
-        {label: '<b>Vignes</b>', collapsed: true, selectAllCheckbox: true, children: [
-            {label: '<img src="Vignesapparuesentre2015etaujourdhui_5.png" /> Vignes apparues entre 2015 et aujourd\'hui', layer: layer_Vignesapparuesentre2015etaujourdhui_5},
-            {label: '<img src="Vignesdisparuesentre2015etaujourdhui_4.png" /> Vignes disparues entre 2015 et aujourd\'hui', layer: layer_Vignesdisparuesentre2015etaujourdhui_4},]},
         {label: '<b>Écoles et habitations</b>', collapsed: true, selectAllCheckbox: true, children: [
-            {label: 'Établissements scolaires<br /><table><tr><td style="text-align: center;"><img src="tablissementsscolaires_3_Écoleàmoinsde50mdunevigne0.png" /></td><td>École à moins de 50 m d\'une vigne</td></tr><tr><td style="text-align: center;"><img src="tablissementsscolaires_3_Écoleàplusde50m1.png" /></td><td>École à plus de 50 m</td></tr></table>', layer: layer_tablissementsscolaires_3},
-            {label: 'Bâtiments d\'habitation<br /><table><tr><td style="text-align: center;"><img src="Btimentsdhabitation_2_Àmoinsde10mdunevigne0.png" /></td><td>À moins de 10 m d\'une vigne</td></tr><tr><td style="text-align: center;"><img src="Btimentsdhabitation_2_De10à20m1.png" /></td><td>De 10 à 20 m</td></tr><tr><td style="text-align: center;"><img src="Btimentsdhabitation_2_De20à50m2.png" /></td><td>De 20 à 50 m</td></tr><tr><td style="text-align: center;"><img src="Btimentsdhabitation_2_Àplusde50m3.png" /></td><td>À plus de 50 m</td></tr></table>', layer: layer_Btimentsdhabitation_2},]},
+            {label: 'Établissements scolaires<br /><table><tr><td style="text-align: center;"><img src="tablissementsscolaires_13_Écoleàmoinsde50mdunevigne0.png" /></td><td>École à moins de 50 m d\'une vigne</td></tr><tr><td style="text-align: center;"><img src="tablissementsscolaires_13_Écoleàplusde50m1.png" /></td><td>École à plus de 50 m</td></tr></table>', layer: cluster_tablissementsscolaires_13},
+            {label: 'Bâtiments d\'habitation<br /><table><tr><td style="text-align: center;"><img src="Btimentsdhabitation_12_Àmoinsde10mdunevigne0.png" /></td><td>À moins de 10 m d\'une vigne</td></tr><tr><td style="text-align: center;"><img src="Btimentsdhabitation_12_De10à20m1.png" /></td><td>De 10 à 20 m</td></tr><tr><td style="text-align: center;"><img src="Btimentsdhabitation_12_De20à50m2.png" /></td><td>De 20 à 50 m</td></tr><tr><td style="text-align: center;"><img src="Btimentsdhabitation_12_Àplusde50m3.png" /></td><td>À plus de 50 m</td></tr></table>', layer: layer_Btimentsdhabitation_12},]},
+        {label: '<b>Aujourd&#39;hui</b>', collapsed: true, selectAllCheckbox: true, children: [
+            {label: 'Nuage de pesticides aujourd\'hui<br /><table><tr><td style="text-align: center;"><img src="Nuagedepesticidesaujourdhui_11_Nuage0à20m0.png" /></td><td>Nuage 0 à 20 m</td></tr><tr><td style="text-align: center;"><img src="Nuagedepesticidesaujourdhui_11_Nuage20à100m1.png" /></td><td>Nuage 20 à 100 m</td></tr><tr><td style="text-align: center;"><img src="Nuagedepesticidesaujourdhui_11_Nuage100à200m2.png" /></td><td>Nuage 100 à 200 m</td></tr></table>', layer: layer_Nuagedepesticidesaujourdhui_11},
+            {label: '<img src="Vignesaujourdhui_10.png" /> Vignes aujourd\'hui', layer: layer_Vignesaujourdhui_10},]},
+        {label: '<b>2020</b>', collapsed: true, selectAllCheckbox: true, children: [
+            {label: 'Nuage de pesticides 2020<br /><table><tr><td style="text-align: center;"><img src="Nuagedepesticides2020_9_Nuage0à20m0.png" /></td><td>Nuage 0 à 20 m</td></tr><tr><td style="text-align: center;"><img src="Nuagedepesticides2020_9_Nuage20à100m1.png" /></td><td>Nuage 20 à 100 m</td></tr><tr><td style="text-align: center;"><img src="Nuagedepesticides2020_9_Nuage100à200m2.png" /></td><td>Nuage 100 à 200 m</td></tr></table>', layer: layer_Nuagedepesticides2020_9},
+            {label: '<img src="Vignes2020_8.png" /> Vignes 2020', layer: layer_Vignes2020_8},]},
+        {label: '<b>2015</b>', collapsed: true, selectAllCheckbox: true, children: [
+            {label: 'Nuage de pesticides 2015<br /><table><tr><td style="text-align: center;"><img src="Nuagedepesticides2015_7_Nuage0à20m0.png" /></td><td>Nuage 0 à 20 m</td></tr><tr><td style="text-align: center;"><img src="Nuagedepesticides2015_7_Nuage20à100m1.png" /></td><td>Nuage 20 à 100 m</td></tr><tr><td style="text-align: center;"><img src="Nuagedepesticides2015_7_Nuage100à200m2.png" /></td><td>Nuage 100 à 200 m</td></tr></table>', layer: layer_Nuagedepesticides2015_7},
+            {label: '<img src="Vignes2015_6.png" /> Vignes 2015', layer: layer_Vignes2015_6},]},
+        {label: '<b>2010</b>', collapsed: true, selectAllCheckbox: true, children: [
+            {label: 'Nuage de pesticides 2010<br /><table><tr><td style="text-align: center;"><img src="Nuagedepesticides2010_5_Nuage0à20m0.png" /></td><td>Nuage 0 à 20 m</td></tr><tr><td style="text-align: center;"><img src="Nuagedepesticides2010_5_Nuage20à100m1.png" /></td><td>Nuage 20 à 100 m</td></tr><tr><td style="text-align: center;"><img src="Nuagedepesticides2010_5_Nuage100à200m2.png" /></td><td>Nuage 100 à 200 m</td></tr></table>', layer: layer_Nuagedepesticides2010_5},
+            {label: '<img src="Vignes2010_4.png" /> Vignes 2010', layer: layer_Vignes2010_4},]},
+        {label: '<b>Vignes</b>', collapsed: true, selectAllCheckbox: true, children: [
+            {label: '<img src="Vignesapparuesentre2015etaujourdhui_3.png" /> Vignes apparues entre 2015 et aujourd\'hui', layer: layer_Vignesapparuesentre2015etaujourdhui_3},
+            {label: '<img src="Vignesdisparuesentre2015etaujourdhui_2.png" /> Vignes disparues entre 2015 et aujourd\'hui', layer: layer_Vignesdisparuesentre2015etaujourdhui_2},]},
             {label: '<img src="CruGrandeChampagneINAO_1.png" /> Cru Grande Champagne (INAO)', layer: layer_CruGrandeChampagneINAO_1},
             {label: "Fond OpenStreetMap", layer: layer_FondOpenStreetMap_0},]
         var lay = L.control.layers.tree(null, overlaysTree,{
@@ -1750,7 +1754,7 @@
         (function(){
           var N={"usage_1": "Usage", "nombre_de_logements": "Logements", "dist_vigne": "Distance à la vigne la plus proche (m)", "toponyme": "Nom", "categorie": "Catégorie", "nature": "Nature", "nom_officiel": "Commune", "population": "Population", "part_vigne": "Part de vigne (%)", "part_20m": "Logements à moins de 20 m (%)", "code_cultu": "Code culture RPG", "nom_annee": "Année", "surf_parc": "Surface (ha)", "anneau": "Zone du nuage", "classe": "Classe"};
           function pop(p){var r='';for(var k in p){if(N[k]&&p[k]!==null&&p[k]!==''){var v=p[k];if(typeof v=='number')v=Math.round(v*10)/10;r+='<tr><th>'+N[k]+'</th><td>'+v+'</td></tr>';}}return r?'<table>'+r+'</table>':null;}
-          [layer_Btimentsdhabitation_2,layer_CruGrandeChampagneINAO_1,layer_Nomsdescommunes_14,layer_Nuagedepesticides2010_7,layer_Nuagedepesticides2015_9,layer_Nuagedepesticides2020_11,layer_Nuagedepesticidesaujourdhui_13,layer_Vignes2010_6,layer_Vignes2015_8,layer_Vignes2020_10,layer_Vignesapparuesentre2015etaujourdhui_5,layer_Vignesaujourdhui_12,layer_Vignesdisparuesentre2015etaujourdhui_4,layer_tablissementsscolaires_3].forEach(function(L){ if(!L||!L.eachLayer) return; L.eachLayer(function(x){ x.unbindPopup(); var c=pop(x.feature.properties); if(c) x.bindPopup(c,{maxHeight:300}); }); });
+          [layer_Btimentsdhabitation_12,layer_CruGrandeChampagneINAO_1,layer_Nomsdescommunes_14,layer_Nuagedepesticides2010_5,layer_Nuagedepesticides2015_7,layer_Nuagedepesticides2020_9,layer_Nuagedepesticidesaujourdhui_11,layer_Vignes2010_4,layer_Vignes2015_6,layer_Vignes2020_8,layer_Vignesapparuesentre2015etaujourdhui_3,layer_Vignesaujourdhui_10,layer_Vignesdisparuesentre2015etaujourdhui_2,layer_tablissementsscolaires_13].forEach(function(L){ if(!L||!L.eachLayer) return; L.eachLayer(function(x){ x.unbindPopup(); var c=pop(x.feature.properties); if(c) x.bindPopup(c,{maxHeight:300}); }); });
         })();
         </script>
     </body>
