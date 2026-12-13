@@ -781,29 +781,3 @@ function exp_tablissementsscolaires_3rule1_eval_expression(context) {
         return (feature['dist_vigne']  >= 50);
     }
 }
-
-
-function exp_tablissementsscolaires_3rule0_eval_expression(context) {
-    // dist_vigne < 50
-
-    var feature = context.feature;
-    
-    if (feature.properties) {
-        return (feature.properties['dist_vigne']  < 50);
-    } else {
-        return (feature['dist_vigne']  < 50);
-    }
-}
-
-
-function exp_tablissementsscolaires_3rule1_eval_expression(context) {
-    // dist_vigne >= 50
-
-    var feature = context.feature;
-    
-    if (feature.properties) {
-        return (feature.properties['dist_vigne']  >= 50);
-    } else {
-        return (feature['dist_vigne']  >= 50);
-    }
-}

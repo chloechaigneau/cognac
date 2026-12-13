@@ -30,7 +30,6 @@
         <script src="qgis2web_expressions.js"></script>
         <script src="leaflet.js"></script>
         <script src="L.Control.Layers.Tree.min.js"></script>
-        <script src="multi-style-layer.js"></script>
         <script src="leaflet.rotatedMarker.js"></script>
         <script src="leaflet.pattern.js"></script>
         <script src="leaflet-hash.js"></script>
@@ -547,52 +546,32 @@
             if (exp_tablissementsscolaires_3rule0_eval_expression(context)) {
                   return {
                 pane: 'pane_tablissementsscolaires_3',
+                radius: 7.2,
                 opacity: 1,
-                color: 'rgba(20,20,20,1.0)',
+                color: 'rgba(255,255,255,1.0)',
                 dashArray: '',
                 lineCap: 'butt',
                 lineJoin: 'miter',
-                weight: 1.0, 
+                weight: 2.0,
                 fill: true,
                 fillOpacity: 1,
-                fillColor: 'rgba(0,0,0,0.0)',
+                fillColor: 'rgba(165,15,21,1.0)',
                 interactive: true,
             };
                 }
                 else if (exp_tablissementsscolaires_3rule1_eval_expression(context)) {
                   return {
                 pane: 'pane_tablissementsscolaires_3',
+                radius: 7.2,
                 opacity: 1,
-                color: 'rgba(20,20,20,1.0)',
+                color: 'rgba(40,40,40,1.0)',
                 dashArray: '',
                 lineCap: 'butt',
                 lineJoin: 'miter',
-                weight: 1.0, 
+                weight: 2.0,
                 fill: true,
                 fillOpacity: 1,
-                fillColor: 'rgba(0,0,0,0.0)',
-                interactive: true,
-            };
-                }
-            else {
-                return {fill: false, stroke: false};
-            }
-        }
-        function style_tablissementsscolaires_3_1(feature) {
-            var context = {
-                feature: feature,
-                variables: {}
-            };
-            // Start of if blocks and style check logic
-            if (exp_tablissementsscolaires_3rule0_eval_expression(context)) {
-                  return {
-                pane: 'pane_tablissementsscolaires_3',
-                interactive: true,
-            };
-                }
-                else if (exp_tablissementsscolaires_3rule1_eval_expression(context)) {
-                  return {
-                pane: 'pane_tablissementsscolaires_3',
+                fillColor: 'rgba(255,255,255,1.0)',
                 interactive: true,
             };
                 }
@@ -603,14 +582,20 @@
         map.createPane('pane_tablissementsscolaires_3');
         map.getPane('pane_tablissementsscolaires_3').style.zIndex = 403;
         map.getPane('pane_tablissementsscolaires_3').style['mix-blend-mode'] = 'normal';
-        var layer_tablissementsscolaires_3 = new L.geoJson.multiStyle(json_tablissementsscolaires_3, {
+        var layer_tablissementsscolaires_3 = new L.geoJson(json_tablissementsscolaires_3, {
             attribution: '',
             interactive: true,
             dataVar: 'json_tablissementsscolaires_3',
             layerName: 'layer_tablissementsscolaires_3',
             pane: 'pane_tablissementsscolaires_3',
             onEachFeature: pop_tablissementsscolaires_3,
-            styles: [style_tablissementsscolaires_3_0,style_tablissementsscolaires_3_1,]
+            pointToLayer: function (feature, latlng) {
+                var context = {
+                    feature: feature,
+                    variables: {}
+                };
+                return L.circleMarker(latlng, style_tablissementsscolaires_3_0(feature));
+            },
         });
         bounds_group.addLayer(layer_tablissementsscolaires_3);
         map.addLayer(layer_tablissementsscolaires_3);
@@ -655,6 +640,7 @@
             style: style_Vignesdisparuesentre2015etaujourdhui_4_0,
         });
         bounds_group.addLayer(layer_Vignesdisparuesentre2015etaujourdhui_4);
+        map.addLayer(layer_Vignesdisparuesentre2015etaujourdhui_4);
         function pop_Vignesapparuesentre2015etaujourdhui_5(feature, layer) {
             var popupContent = '<table>\
                     <tr>\
@@ -696,6 +682,7 @@
             style: style_Vignesapparuesentre2015etaujourdhui_5_0,
         });
         bounds_group.addLayer(layer_Vignesapparuesentre2015etaujourdhui_5);
+        map.addLayer(layer_Vignesapparuesentre2015etaujourdhui_5);
         function pop_Vignes2010_6(feature, layer) {
             var popupContent = '<table>\
                     <tr>\
@@ -999,7 +986,6 @@
             style: style_Vignes2015_8_0,
         });
         bounds_group.addLayer(layer_Vignes2015_8);
-        map.addLayer(layer_Vignes2015_8);
         function pop_Nuagedepesticides2015_9(feature, layer) {
             var popupContent = '<table>\
                     <tr>\
@@ -1075,7 +1061,6 @@
             style: style_Nuagedepesticides2015_9_0,
         });
         bounds_group.addLayer(layer_Nuagedepesticides2015_9);
-        map.addLayer(layer_Nuagedepesticides2015_9);
         function pop_Vignes2020_10(feature, layer) {
             var popupContent = '<table>\
                     <tr>\
@@ -1379,6 +1364,7 @@
             style: style_Vignesaujourdhui_12_0,
         });
         bounds_group.addLayer(layer_Vignesaujourdhui_12);
+        map.addLayer(layer_Vignesaujourdhui_12);
         function pop_Nuagedepesticidesaujourdhui_13(feature, layer) {
             var popupContent = '<table>\
                     <tr>\
@@ -1454,6 +1440,7 @@
             style: style_Nuagedepesticidesaujourdhui_13_0,
         });
         bounds_group.addLayer(layer_Nuagedepesticidesaujourdhui_13);
+        map.addLayer(layer_Nuagedepesticidesaujourdhui_13);
         function pop_Nomsdescommunes_14(feature, layer) {
             var popupContent = '<table>\
                     <tr>\
