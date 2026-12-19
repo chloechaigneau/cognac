@@ -757,7 +757,33 @@ function fnc_project_color(values, context) {
 
 
 
-function exp_tablissementsscolaires_13rule0_eval_expression(context) {
+function exp_Vignesbio_12rule0_eval_expression(context) {
+    // dist_conv < 20
+
+    var feature = context.feature;
+    
+    if (feature.properties) {
+        return (feature.properties['dist_conv']  < 20);
+    } else {
+        return (feature['dist_conv']  < 20);
+    }
+}
+
+
+function exp_Vignesbio_12rule1_eval_expression(context) {
+    // dist_conv >= 20
+
+    var feature = context.feature;
+    
+    if (feature.properties) {
+        return (feature.properties['dist_conv']  >= 20);
+    } else {
+        return (feature['dist_conv']  >= 20);
+    }
+}
+
+
+function exp_tablissementsscolaires_14rule0_eval_expression(context) {
     // dist_vigne < 50
 
     var feature = context.feature;
@@ -770,7 +796,7 @@ function exp_tablissementsscolaires_13rule0_eval_expression(context) {
 }
 
 
-function exp_tablissementsscolaires_13rule1_eval_expression(context) {
+function exp_tablissementsscolaires_14rule1_eval_expression(context) {
     // dist_vigne >= 50
 
     var feature = context.feature;
